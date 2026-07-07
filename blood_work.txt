@@ -1,0 +1,33 @@
+Patient : Youssef El Idrissi, 46 ans, Homme
+Date : 07 Mai 2026
+Lieu : Casablanca, Maroc
+
+NUMERATION FORMULE SANGUINE (NFS)
+----------------------------------
+Hemoglobine :          15.1 g/dL        (Normale : 13.5-17.5)
+Hematocrite :          44 %             (Normale : 41-53 %)
+Globules blancs :      6.8 x10^3/uL     (Normale : 4.5-11.0)
+Plaquettes :           220 x10^3/uL     (Normale : 150-400)
+
+BILAN LIPIDIQUE
+----------------
+Cholesterol total :    238 mg/dL        (Normale : <200)
+Cholesterol LDL :      162 mg/dL        (Normale : <100)
+Cholesterol HDL :      36 mg/dL         (Normale : >40)
+Triglycerides :        188 mg/dL        (Normale : <150)
+
+BILAN METABOLIQUE
+------------------
+Glycemie a jeun :      92 mg/dL         (Normale : 70-99)
+HbA1c :                5.3 %            (Normale : <5.7 %)
+Creatinine :           1.0 mg/dL        (Normale : 0.7-1.3)
+DFG estime (eGFR) :    82 mL/min        (Normale : >60)
+
+BILAN HEPATIQUE
+----------------
+ALAT (ALT) :           28 U/L           (Normale : 7-40)
+ASAT (AST) :            25 U/L           (Normale : 10-40)
+Bilirubine totale :     0.8 mg/dL        (Normale : 0.2-1.2)
+
+Medecin traitant : Dr. Amal Bennis
+Laboratoire : Laboratoire Central d'Analyses Medicales, Casablanca
