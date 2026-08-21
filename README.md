@@ -130,8 +130,7 @@ Autres limites connues :
 
 Amine Ait Ali · Data & AI Engineer
 
-Afficher l'image Afficher l'image
-
+ 
 If you found this repository useful, please consider giving it a ⭐ on GitHub.
 
 </div>
