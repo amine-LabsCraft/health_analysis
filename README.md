@@ -122,3 +122,16 @@ Autres limites connues :
 - Interface multilingue (arabe / anglais / français)
 - Tests unitaires sur les fonctions de parsing (`parse_extraction`, `split_diet_response`)
 - Validation des sorties JSON avec un schéma (ex. Pydantic) plutôt qu'un simple `json.loads`
+
+
+
+
+<div align="center">
+
+Amine Ait Ali · Data & AI Engineer
+
+Afficher l'image Afficher l'image
+
+If you found this repository useful, please consider giving it a ⭐ on GitHub.
+
+</div>
