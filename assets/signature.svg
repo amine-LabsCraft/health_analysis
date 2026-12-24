@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" role="img" aria-labelledby="t d">
+  <title id="t">Servi par Amine Ait Ali, licence MIT</title>
+  <desc id="d">Une théière marocaine remplit un verre de thé à la menthe, puis un tampon MIT s'applique.</desc>
+  <defs><style>
+    text{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+    .pour{stroke-dasharray:1 1;animation:pour 9s linear infinite backwards}
+    .fill{transform-box:fill-box;transform-origin:bottom;animation:fill 9s linear infinite backwards}
+    .pot{transform-origin:170px 92px;animation:pot 9s ease-in-out infinite backwards}
+    .steam{animation:steam 9s ease-out infinite backwards}
+    .stamp{transform-box:fill-box;transform-origin:center;animation:stamp 9s ease-out infinite backwards}
+    @keyframes pot{0%,3%{transform:rotate(-24deg)}10%,40%{transform:rotate(0)}48%,100%{transform:rotate(-24deg)}}
+    @keyframes pour{0%,10%{stroke-dashoffset:1}14%,38%{stroke-dashoffset:0}42%,100%{stroke-dashoffset:-1}}
+    @keyframes fill{0%,13%{transform:scaleY(0)}41%,94%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+    @keyframes steam{0%,46%{opacity:0;transform:translateY(8px)}58%,80%{opacity:.8}94%,100%{opacity:0;transform:translateY(-8px)}}
+    @keyframes stamp{0%,50%{opacity:0;transform:scale(1.7)}54%,94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+    @media (prefers-reduced-motion:reduce){.pour,.fill,.pot,.steam,.stamp{animation:none}.pour{opacity:0}}
+  </style>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3ECE0"/><stop offset=".5" stop-color="#B8A995"/><stop offset="1" stop-color="#7d705f"/></linearGradient>
+  <clipPath id="g"><path d="M263 150L269 210H301L307 150Z"/></clipPath></defs>
+  <rect width="1200" height="240" rx="14" fill="#171310"/>
+  <path class="pour" pathLength="1" d="M268 109C281 113 285 130 285 204" fill="none" stroke="#D9A441" stroke-width="4.5"/>
+  <g class="pot"><g transform="translate(170 92) rotate(28)">
+    <path d="M-44-16C-94-34-96 32-48 26" fill="none" stroke="#B8A995" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 16C72 12 66-22 90-35L99-28C80-12 82 28 42 32Z" fill="url(#silver)"/>
+    <path d="M-28 38H28L35 50H-35Z" fill="#B8A995"/>
+    <path d="M-48 30C-62 0-44-30 0-32 44-30 62 0 48 30 40 44-40 44-48 30Z" fill="url(#silver)"/>
+    <path d="M-27-29C-22-56 22-56 27-29Z" fill="#E3D8C6"/><circle cy="-56" r="6" fill="#E3A857"/>
+    <path d="M-50 4H50" stroke="#7d705f" stroke-width="2"/><path d="M-36 4L-24-8-12 4 0-8 12 4 24-8 36 4 24 16 12 4 0 16-12 4-24 16Z" fill="none" stroke="#1E7E77" stroke-width="3"/>
+  </g></g>
+  <g clip-path="url(#g)"><rect class="fill" x="260" y="164" width="50" height="48" fill="#D9A441"/></g>
+  <path d="M262 148L268.500 212H301.500L308 148" fill="#EFE7DA" fill-opacity=".08" stroke="#EFE7DA" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M265.500 182H304.500" stroke="#1E7E77" stroke-width="4"/>
+  <g class="steam" fill="none" stroke="#EFE7DA" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"><path d="M277 138C270 128 284 120 277 108"/><path d="M293 138C286 128 300 120 293 108"/></g>
+  <text x="640" y="88" text-anchor="middle" font-size="18" fill="#B8A995">Servi par</text>
+  <text x="640" y="138" text-anchor="middle" font-size="48" font-weight="700" fill="#EFE7DA" letter-spacing="-.8">Amine Ait Ali</text>
+  <text x="640" y="173" text-anchor="middle" font-size="18" fill="#E3A857">Data &amp; AI Engineer</text>
+  <g transform="translate(975 122) rotate(-10)"><g class="stamp">
+    <rect x="-66" y="-42" width="132" height="84" rx="9" fill="none" stroke="#E3A857" stroke-width="4"/>
+    <text y="6" text-anchor="middle" font-size="40" font-weight="700" fill="#E3A857">MIT</text>
+    <text y="28" text-anchor="middle" font-size="15" fill="#E3A857">recette libre</text>
+  </g></g>
+</svg>

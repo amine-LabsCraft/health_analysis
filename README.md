@@ -1,33 +1,25 @@
-# 🩺 Analyseur de Bilan Sanguin — Édition Maroc
+<div align="center">
 
-<p align="center">
+<img src="assets/header.svg" alt="Analyseur de Bilan Sanguin, Édition Maroc : un bilan lu ligne par ligne, chaque valeur reçoit son statut" width="100%">
+
+# 🩺 Analyseur de Bilan Sanguin — Édition Maroc
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-Orchestration-1C3C3C?logo=langchain&logoColor=white)
 ![Groq](https://img.shields.io/badge/LLM-Groq%20Llama%203.3%2070B-F55036)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
 ![Type](https://img.shields.io/badge/Usage-Portfolio%20%2F%20Pédagogique-lightgrey)
+[![Licence MIT](https://img.shields.io/badge/Licence-MIT-E3A857)](LICENSE)
 
-</p>
+**[🎯 Aperçu](#-aperçu) · [✨ Fonctionnalités](#-fonctionnalités) · [🏗️ Pipeline](#️-architecture-du-pipeline) · [💡 Exemple](#-exemple-de-sortie) · [⚙️ Stack](#️-stack-technique) · [🚀 Installation](#-installation)**
+
+**[▶️ Utilisation](#️-utilisation) · [📂 Structure](#-structure-du-projet) · [⚠️ Limites](#️-limites--avertissement) · [🚧 À venir](#-pistes-damélioration) · [🫖 Auteur et licence](#-le-thé-est-servi)**
+
+</div>
 
 > Pipeline LLM en deux étapes qui extrait automatiquement les valeurs anormales d'un bilan sanguin et génère un résumé de santé accompagné d'un plan alimentaire personnalisé, adapté aux habitudes alimentaires marocaines (tajine, couscous, harira, huile d'olive, thé à la menthe...).
 
 > ⚠️ **Outil pédagogique / portfolio** — ne réalise aucun diagnostic médical et ne remplace en aucun cas l'avis d'un professionnel de santé. Voir [Limites & avertissement](#️-limites--avertissement).
-
----
-
-## 📋 Sommaire
-
-- [Aperçu](#-aperçu)
-- [Fonctionnalités](#-fonctionnalités)
-- [Architecture du pipeline](#️-architecture-du-pipeline)
-- [Exemple de sortie](#-exemple-de-sortie)
-- [Stack technique](#️-stack-technique)
-- [Installation](#-installation)
-- [Utilisation](#️-utilisation)
-- [Structure du projet](#-structure-du-projet)
-- [Limites & avertissement](#️-limites--avertissement)
-- [Pistes d'amélioration](#-pistes-damélioration)
 
 ---
 
@@ -37,8 +29,8 @@ Deux façons d'utiliser le projet :
 
 | Point d'entrée | Description |
 |---|---|
-| **`app.py`** | Application interactive Streamlit — coller ou importer un bilan, obtenir résultats et plan alimentaire en quelques secondes |
-| **`blood_work_analysis.ipynb`** | Notebook d'exploration montrant le pipeline étape par étape (prompts, parsing, structure de sortie) |
+| **[`streamlit_app/app.py`](streamlit_app/app.py)** | Application interactive Streamlit — coller ou importer un bilan, obtenir résultats et plan alimentaire en quelques secondes |
+| **[`blood_work_analysis.ipynb`](blood_work_analysis.ipynb)** | Notebook d'exploration montrant le pipeline étape par étape (prompts, parsing, structure de sortie) |
 
 ---
 
@@ -54,23 +46,16 @@ Deux façons d'utiliser le projet :
 
 ## 🏗️ Architecture du pipeline
 
-```
-Bilan sanguin (texte brut)
-        │
-        ▼
-┌───────────────────────────┐
-│  Étape 1 — Extraction     │   → JSON strict :
-│  (LLM, prompt structuré)  │     {"analyse", "valeur", "statut", "reference"}
-└───────────────────────────┘
-        │
-        ▼
-┌───────────────────────────┐
-│  Étape 2 — Résumé & plan  │   → marqueurs ###RESUME### / ###PLAN###
-│  alimentaire marocain     │
-└───────────────────────────┘
-        │
-        ▼
-Tableau coloré + résumé + plan alimentaire + rapport téléchargeable
+```mermaid
+flowchart LR
+    A["🩸 Bilan sanguin<br/>texte brut"] --> B["Étape 1<br/>Extraction par le LLM"]
+    B -- "JSON strict" --> C["analyse · valeur<br/>statut · reference"]
+    C --> T["📊 Tableau coloré<br/>HIGH / LOW / NORMAL"]
+    C --> D["Étape 2<br/>Résumé et plan<br/>par le LLM"]
+    D -- "RESUME" --> R["📋 Résumé de santé"]
+    D -- "PLAN" --> P["🍽 Plan alimentaire<br/>marocain"]
+    R --> X["⬇ Rapport .txt"]
+    P --> X
 ```
 
 **Point clé** par rapport à une première version du projet : les deux étapes s'appuient sur des **formats de sortie explicites et peu ambigus** — JSON strict pour l'étape 1, marqueurs `###RESUME###` / `###PLAN###` pour l'étape 2 — plutôt que sur un découpage de texte libre. Cela rend le parsing beaucoup plus fiable et évite de dépendre d'heuristiques fragiles sur la réponse brute du modèle.
@@ -78,6 +63,33 @@ Tableau coloré + résumé + plan alimentaire + rapport téléchargeable
 ---
 
 ## 💡 Exemple de sortie
+
+Dans le bilan fictif fourni ([`blood_work.txt`](blood_work.txt)), **4 valeurs sur 15** sortent des normes du laboratoire :
+
+| Analyse | Valeur | Norme | Statut |
+|---|---|---|---|
+| Cholestérol total | 238 mg/dL | < 200 | 🔴 HIGH |
+| Cholestérol LDL | 162 mg/dL | < 100 | 🔴 HIGH |
+| Cholestérol HDL | 36 mg/dL | > 40 | 🔵 LOW |
+| Triglycérides | 188 mg/dL | < 150 | 🔴 HIGH |
+
+<details>
+<summary><b>🍽️ Goûter un extrait du plan alimentaire généré</b></summary>
+
+**À éviter**
+- Les aliments frits et gras, tels que les samoussas et les beignets
+- Les boissons sucrées et les jus de fruits industriels
+
+**À privilégier**
+- Les céréales complètes, comme le khobz complet et le couscous intégral
+- Les poissons gras et les viandes blanches, comme le poisson grillé et le poulet rôti
+
+Rapport complet : [`rapport_bilan_20260707_1035.txt`](rapport_bilan_20260707_1035.txt)
+
+</details>
+
+<details>
+<summary><b>🧾 Voir le format JSON de l'étape 1</b></summary>
 
 Format JSON produit par l'étape 1 pour chaque valeur du bilan (schéma illustratif — données fictives) :
 
@@ -92,9 +104,14 @@ Format JSON produit par l'étape 1 pour chaque valeur du bilan (schéma illustra
 
 L'étape 2 consomme l'ensemble de ces objets pour produire un résumé et un plan alimentaire structurés autour des marqueurs `###RESUME###` / `###PLAN###`, que l'application Streamlit sépare ensuite pour l'affichage en tableau et en sections dédiées.
 
+</details>
+
 ---
 
 ## ⚙️ Stack technique
+
+<details>
+<summary><b>🧰 Déplier la stack complète</b></summary>
 
 | Composant | Rôle |
 |---|---|
@@ -105,13 +122,15 @@ L'étape 2 consomme l'ensemble de ces objets pour produire un résumé et un pla
 | pandas | Traitement et affichage tabulaire des résultats |
 | python-dotenv | Gestion de la clé API via un fichier `.env` |
 
+</details>
+
 ---
 
 ## 🚀 Installation
 
 ```bash
-git clone <url-du-repo>
-cd <nom-du-repo>
+git clone https://github.com/amine-LabsCraft/health_analysis.git
+cd health_analysis
 
 python -m venv venv
 venv\Scripts\activate        # Windows
@@ -135,7 +154,7 @@ GROQ_API_KEY=ta_cle_api_groq
 ### Interface Streamlit
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app/app.py
 ```
 
 Colle un bilan sanguin (ou importe le fichier `blood_work.txt` fourni en exemple), clique sur **Analyser**, et récupère le tableau des valeurs, le résumé de santé, le plan alimentaire, ainsi qu'un rapport téléchargeable.
@@ -152,13 +171,22 @@ Utile pour comprendre ou modifier le pipeline étape par étape (prompts, parsin
 
 ## 📂 Structure du projet
 
+<details>
+<summary><b>🗂️ Déplier l'arborescence</b></summary>
+
 ```
-├── app.py                       # Application Streamlit
+├── streamlit_app/
+│   └── app.py                   # Application Streamlit
 ├── blood_work_analysis.ipynb    # Notebook pipeline (exploration)
 ├── blood_work.txt               # Exemple de bilan sanguin (données fictives)
+├── rapport_bilan_*.txt          # Exemple de rapport généré
+├── assets/                      # Bannières animées du README
 ├── requirements.txt
+├── LICENSE                      # Licence MIT
 └── README.md
 ```
+
+</details>
 
 ---
 
@@ -183,14 +211,28 @@ Autres limites connues :
 
 ---
 
+## 🫖 Le thé est servi
+
 <div align="center">
 
-**Analyseur de Bilan Sanguin — Édition Maroc**
-*by* **Amine Ait Ali** · Data & AI Engineer
+<img src="assets/signature.svg" alt="Une théière remplit un verre de thé. Servi par Amine Ait Ali, Data &amp; AI Engineer. Tampon : licence MIT." width="100%">
 
-[![GitHub](https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=flat&logo=github)](https://github.com/amine-LabsCraft)
-[![Portfolio](https://img.shields.io/badge/Portfolio-amine--aitali--5752.netlify.app-00C7B7?style=flat&logo=netlify&logoColor=white)](https://amine-aitali-5752.netlify.app/)
+<br>
 
-If you found this repository useful, please consider giving it a ⭐ on GitHub.
+| 🍽️ Au menu | |
+|:---|:---|
+| **Le plat** | Analyseur de Bilan Sanguin, Édition Maroc |
+| **Le chef** | **Amine Ait Ali**, Data & AI Engineer |
+| **Les adresses** | [GitHub](https://github.com/amine-LabsCraft) · [portfolio](https://amine-aitali-5752.netlify.app/) |
+| **La recette** | Projet sous [licence MIT](LICENSE) : reprends-la, modifie-la, partage-la, en gardant la notice de copyright |
+| **À noter** | Se déguste sans ordonnance, mais ne remplace pas ton médecin |
+
+<br>
+
+<a href="https://github.com/amine-LabsCraft"><img src="https://img.shields.io/badge/GitHub-amine--LabsCraft-181717?style=for-the-badge&logo=github" alt="GitHub : amine-LabsCraft"></a>
+<a href="https://amine-aitali-5752.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-Amine_Ait_Ali-1E7E77?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio d'Amine Ait Ali"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-E3A857?style=for-the-badge" alt="Licence MIT"></a>
+
+<sub>Le projet t'a plu ? Laisse une ⭐ en pourboire. Bssaha !</sub>
 
 </div>
